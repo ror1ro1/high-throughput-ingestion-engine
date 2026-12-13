@@ -3,7 +3,7 @@ services:
     image: postgres:16-alpine
     container_name: ingestion-postgres
     environment:
-      POSTGRES_USER: synerise_user
+      POSTGRES_USER: user
       POSTGRES_PASSWORD: secret_password
       POSTGRES_DB: events_db
     ports:
@@ -11,7 +11,7 @@ services:
     volumes:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U synerise_user -d events_db"]
+      test: ["CMD-SHELL", "pg_isready -U user -d events_db"]
       interval: 5s
       timeout: 5s
       retries: 5
