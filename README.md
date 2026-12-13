@@ -99,14 +99,14 @@ cd high-throughput-ingestion-engine
 
 2. Create user & DB:
 ALTER USER postgres WITH PASSWORD 'secret_password';
-CREATE USER synerise_user WITH PASSWORD 'secret_password';
-CREATE DATABASE events_db OWNER synerise_user;
+CREATE USER user WITH PASSWORD 'secret_password';
+CREATE DATABASE events_db OWNER user;
 
 3. Switch DB:
 \(\c\) events_db
 
 4. Create table & indexes:
-GRANT ALL PRIVILEGES ON DATABASE events_db TO synerise_user;
+GRANT ALL PRIVILEGES ON DATABASE events_db TO user;
 
 CREATE TABLE IF NOT EXISTS transaction_events (
     event_id VARCHAR(64) PRIMARY KEY,
@@ -119,7 +119,7 @@ CREATE TABLE IF NOT EXISTS transaction_events (
     ingested_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-GRANT ALL PRIVILEGES ON TABLE transaction_events TO synerise_user;
+GRANT ALL PRIVILEGES ON TABLE transaction_events TO user;
 CREATE INDEX IF NOT EXISTS idx_events_user_id ON transaction_events(user_id);
 CREATE INDEX IF NOT EXISTS idx_events_status ON transaction_events(status);
 
